@@ -1,8 +1,18 @@
 # beichen-teams — Player-managed teams/clans with roles, alliances, friendly fire, team chat, and leaderboards.
-commands = ["team", "teams", "clan", "clans", "tc", "teamchat"]
+commands = ["teams", "clan", "clans", "tc", "teamchat"]
+
+# Merge into the builtin /team root so player team subcommands route to this plugin.
+[[command]]
+name = "team"
+replaces-builtin = true
+literals = [
+  "create", "disband", "invite", "join", "leave", "kick",
+  "promote", "demote", "info", "list", "top", "tag", "color",
+  "desc", "sethome", "home", "delhome", "pvp", "ally",
+  "unally", "neutral", "chat", "reload", "help",
+]
 
 [command-permissions]
-"team" = "teams.use"
 "teams" = "teams.use"
 "clan" = "teams.use"
 "clans" = "teams.use"
