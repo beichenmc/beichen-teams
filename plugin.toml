@@ -1,0 +1,19 @@
+# beichen-teams — Player-managed teams/clans with roles, alliances, friendly fire, team chat, and leaderboards.
+commands = ["team", "teams", "clan", "clans", "tc", "teamchat"]
+
+[command-permissions]
+"team" = "teams.use"
+"teams" = "teams.use"
+"clan" = "teams.use"
+"clans" = "teams.use"
+"tc" = "teams.use"
+"teamchat" = "teams.use"
+
+[permissions]
+"teams.use" = "true"
+"teams.create" = "true"
+"teams.admin" = "op"
+
+[limits]
+memory_mib = 32
+call_budget_ms = 25

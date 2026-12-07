@@ -1,0 +1,16 @@
+[package]
+name = "teams"
+description = "Independent Rust/WASM player-managed teams and clans plugin for BeichenMC with roles, homes, alliances, friendly-fire protection, team chat, and leaderboards."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+beichen-plugin-bindings.workspace = true
+beichen-plugin-fmt.workspace = true
+teams-core = { path = "../core" }
+parking_lot.workspace = true
