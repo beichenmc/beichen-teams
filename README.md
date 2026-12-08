@@ -2,7 +2,7 @@
 
 Independent Rust/WASM player-managed teams and clans plugin for BeichenMC with BetterTeams/SimpleClans-compatible commands, roles, mutual alliances, friendly-fire protection, team chat, and stats leaderboards.
 
-Target runtime: **BeichenMC `v0.2.0-mc26.3`** (`beichenmc:plugin@0.14.0` WIT / `wasm32-wasip2`).
+Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` WIT / `wasm32-wasip2`).
 
 ## Features
 
