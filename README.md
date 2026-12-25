@@ -1,37 +1,31 @@
-# beichen-teams
+# Beichen Teams
 
-Independent Rust/WASM player-managed teams and clans plugin for BeichenMC with BetterTeams/SimpleClans-compatible commands, roles, mutual alliances, friendly-fire protection, team chat, and stats leaderboards.
+Native Blood teams and clans plugin for BeichenMC with invites, ranks, allies, team homes, PvP toggles, and team chat.
 
-Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` WIT / `wasm32-wasip2`).
+**v1.0.0-alpha.1 · BeichenMC v1.0.0-alpha.1 · Linux x86_64 · MIT**
 
-## Features
+Manages persistent player teams/clans with owner/officer promotions, ally relations, optional friendly-fire toggles, team homes, colors/tags, leaderboards, and dedicated team/ally chat channels.
 
-- **Team Management**: `/team create|disband|invite|join|leave|kick|promote|demote|info|list|top|tag|color|desc|sethome|home|delhome|pvp|ally|unally|neutral|chat|reload`.
-- **Roles & Capacity**: `Owner`, `Admin`, and `Member` hierarchy with configurable `max-team-size` and ownership transfer via `/team promote`.
-- **Alliances & Friendly Fire**: Mutual `/team ally` / `/team unally` (`neutral`) and per-team `/team pvp` friendly-fire toggle enforced in O(1) on `EntityDamage`.
-- **Team Chat**: `/tc [message]`, `/team chat [message]`, and configurable `@<message>` prefix routing.
-- **Stats & Leaderboards**: Tracks team kills, deaths, KDR, and score on `PlayerDeath`, paginated via `/team top [page]`, with YAML persistence.
-- **Performance Gate**: O(1) `player_to_team` lookup on hot events and dynamic `EntityDamage` muting when 0 teams exist.
+Commands: `/team` (`/teams`, `/clan`, `/clans`) with `create`, `disband`, `invite`, `join`, `leave`, `kick`, `promote`, `demote`, `owner`, `ally`, `unally`, `sethome`, `home`, `delhome`, `pvp`, `color`, `tag`, `desc`, `info`, `list`, `top`, `reload`, plus `/tc` (`/teamchat`).
 
-## Build
+Native package: `xb_teams` (live-reloadable, `caps: []`).
 
-```bash
-rustup target add wasm32-wasip2
-cargo build --release -p teams --target wasm32-wasip2
+## Install
+
+Download `xb_teams.so` and `SHA256SUMS` from the [alpha release](https://github.com/beichenmc/beichen-teams/releases/tag/v1.0.0-alpha.1). Run `sha256sum -c SHA256SUMS` in the download directory. With the server stopped, copy the verified libraries into `plugins/` and start BeichenMC with `--plugin-dir ./plugins`. Replace files with the same names rather than loading duplicate copies.
+
+Native plugins run in the server process. Only load trusted code. Back up your data and test in a separate server directory before migrating; this alpha does not guarantee feature or data compatibility with [Rust/WASM v0.5](https://github.com/beichenmc/beichen-teams/tree/rust-v0.5).
+
+## Build and test
+
+Install [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang 16+ and GNU binutils. From the repository root:
+
+```sh
+./build.sh
 ```
 
-Output component: `target/wasm32-wasip2/release/teams.wasm`
-
-### Host Unit Tests (`teams-core`)
-
-```bash
-cargo test --target x86_64-pc-windows-gnu -p teams-core
-```
+This checks and tests the workspace, then writes the native libraries and checksums to `dist/`. The [BeichenMC SDK snapshot](https://github.com/beichenmc/beichenmc/tree/e2c9d90a37ef1d018fd225722fb59e318aa90fee/pkg/xb_api) is included in `vendor/` with `xb_math`. No engine checkout or Rust toolchain is required.
 
 ## Interoperability Notice
 
-This is an independent Rust implementation built for BeichenMC. No upstream source code is copied or bundled. Not affiliated with or endorsed by BetterTeams, SimpleClans, or their authors.
-
-## License
-
-MIT License (see `LICENSE`).
+This is an independent Blood implementation for BeichenMC. No third-party plugin source is bundled. Command and protocol names identify compatibility only; no affiliation or endorsement is implied.
